@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mcp-odoo-server:
+    build: .
+    container_name: mcp-odoo-server
+    environment:
+      - ODOO_HOST=${ODOO_HOST}
+      - ODOO_DATABASE=${ODOO_DATABASE}
+      - ODOO_USERNAME=${ODOO_USERNAME}
+      - ODOO_API_KEY=${ODOO_API_KEY}
+      - ODOO_PROTOCOL=${ODOO_PROTOCOL:-https}
+      - ODOO_PORT=${ODOO_PORT:-443}
+    volumes:
+      - ./build:/app/build:ro
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    stdin_open: true
+    tty: true

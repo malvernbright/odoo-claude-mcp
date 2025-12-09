@@ -1,0 +1,32 @@
+{
+    "name": "mcp-odoo-server",
+    "version": "1.0.0",
+    "description": "MCP server for connecting to Odoo databases via XML-RPC and JSON-RPC",
+    "main": "build/index.js",
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "prepare": "npm run build",
+        "watch": "tsc --watch",
+        "dev": "node --loader ts-node/esm src/index.ts"
+    },
+    "keywords": [
+        "mcp",
+        "odoo",
+        "xmlrpc",
+        "jsonrpc"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.4",
+        "node-fetch": "^3.3.2",
+        "xmlrpc": "^1.3.2"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "@types/xmlrpc": "^1.3.10",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.3.3"
+    }
+}
